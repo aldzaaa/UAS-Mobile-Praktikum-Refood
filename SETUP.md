@@ -64,6 +64,17 @@ Jika `flutter devices` menampilkan emulator sebagai `offline` setelah Quick Boot
 
 Untuk port atau alamat khusus, tambahkan `--dart-define=API_BASE_URL=alamat-api` pada `flutter run`. Mode debug Android mendukung HTTP lokal. Build rilis Android memakai URL HTTPS.
 
+## Pasang APK demo di HP Android
+
+Untuk membuat ulang APK dari folder `refood/`, jalankan `flutter build apk --debug`. APK tersedia di `build/app/outputs/flutter-apk/app-debug.apk`.
+
+1. Pasang APK demo di HP dan sambungkan HP serta laptop ke Wi-Fi yang sama.
+2. Dari `backend/`, jalankan `php artisan serve --host=0.0.0.0 --port=8000`. Jika API sebelumnya masih berjalan dengan `--host=127.0.0.1`, hentikan proses tersebut lebih dulu dengan `Ctrl+C`.
+3. Jalankan `ipconfig` pada laptop dan catat alamat IPv4 dari adaptor Wi-Fi.
+4. Di layar masuk ReFood, ketuk **Alamat server**, masukkan `http://IP-LAPTOP:8000/api` dengan alamat IPv4 tadi, lalu ketuk **Simpan**. Coba dengan akun demo di atas.
+
+Menu **Alamat server** tersedia dalam build debug Android. Alamat disimpan di perangkat. Pada emulator, alamat bawaan sudah mengarah ke `http://10.0.2.2:8000/api`.
+
 ## Database lama dan pengujian
 
 - Untuk database MySQL ReFood yang sudah dipakai, isi `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `backend/.env`. Aktifkan `pdo_mysql` dan jalankan `php artisan migrate` dari `backend`. Migrasi memperhitungkan tabel token yang mungkin sudah dibuat Sanctum dan menambahkan kolom profil yang mungkin belum ada. Lakukan migrasi pada salinan database lama terlebih dahulu. Setup proyek ini sudah diuji dengan SQLite.

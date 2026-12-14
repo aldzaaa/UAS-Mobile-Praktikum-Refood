@@ -11,5 +11,5 @@ class TokenStorage {
   bool get hasToken => (token ?? '').isNotEmpty;
 
   Future<void> save(String token) => _prefs.setString(_key, token);
-  Future<void> clear() => _prefs.remove(_key);
+  Future<bool> clear() => _prefs.remove(_key);
 }

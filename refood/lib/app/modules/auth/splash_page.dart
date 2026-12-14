@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../shared/refood_logo.dart';
 import 'auth_controller.dart';
 
 class SplashPage extends StatefulWidget {
@@ -71,23 +72,7 @@ class _SplashState extends State<SplashPage> {
                 Positioned(
                   left: 28,
                   top: screenHeight * .073,
-                  child: Container(
-                    width: 72,
-                    height: 72,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF13866D),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Text(
-                      'RF',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
+                  child: const ReFoodLogo(size: 72),
                 ),
                 Positioned(
                   left: 30,

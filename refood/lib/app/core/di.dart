@@ -20,6 +20,7 @@ Future<void> initDependencies() async {
   final client = Get.put(
     ApiClient(
       tokens,
+      prefs,
       onUnauthorized: () => Get.find<AuthController>().handleUnauthorized(),
     ),
     permanent: true,

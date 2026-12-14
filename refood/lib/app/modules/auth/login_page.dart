@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/network/api_client.dart';
 import '../../routes/app_routes.dart';
+import '../../shared/refood_logo.dart';
 import 'auth_controller.dart';
+import 'server_address_dialog.dart';
 
 class LoginController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -77,6 +80,11 @@ class LoginPage extends GetView<LoginController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: ReFoodLogo(size: 60),
+                  ),
+                  const SizedBox(height: 14),
                   const Text(
                     'Masuk ke ReFood',
                     style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
@@ -140,6 +148,24 @@ class LoginPage extends GetView<LoginController> {
                     onPressed: c.goRegister,
                     child: const Text('Belum punya akun? Daftar'),
                   ),
+                  if (ApiClient.canChangeServer)
+                    Obx(
+                      () => TextButton(
+                        onPressed: a.loading.value
+                            ? null
+                            : () async {
+                                final updated = await showDialog<bool>(
+                                  context: context,
+                                  barrierDismissible: false,
+                                  builder: (_) => ServerAddressDialog(
+                                    Get.find<ApiClient>(),
+                                  ),
+                                );
+                                if (updated == true) a.error.value = '';
+                              },
+                        child: const Text('Alamat server'),
+                      ),
+                    ),
                 ],
               ),
             ),

@@ -19,7 +19,12 @@ class FoodService {
         );
         final foods = response.data['data'] as List;
         return foods
-            .map((food) => FoodModel.fromJson(food as Map<String, dynamic>))
+            .map(
+              (food) => FoodModel.fromJson(
+                food as Map<String, dynamic>,
+                apiBaseUrl: response.requestOptions.baseUrl,
+              ),
+            )
             .toList();
       });
 

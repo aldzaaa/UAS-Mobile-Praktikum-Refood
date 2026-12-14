@@ -14,6 +14,18 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await app.main();
 
+    const testServer = String.fromEnvironment('REFOOD_TEST_SERVER');
+    if (testServer.isNotEmpty) {
+      await _tap(tester, find.text('Alamat server'));
+      final serverField = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextFormField),
+      );
+      await tester.enterText(serverField, testServer);
+      await _tap(tester, find.widgetWithText(FilledButton, 'Simpan'));
+      await _waitFor(tester, find.text('Masuk ke ReFood').hitTestable());
+    }
+
     await _login(tester, 'customer@refood.com');
     final search = find.byWidgetPredicate(
       (widget) =>

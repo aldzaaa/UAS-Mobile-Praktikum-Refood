@@ -6,7 +6,13 @@ import 'package:refood/app/data/models/user_model.dart';
 
 void main() {
   test('UserModel fromJson/toJson + role', () {
-    final json = {'id': 1, 'name': 'Toko Roti Sinar', 'email': 'seller@refood.com', 'phone': '0812', 'role': 'seller'};
+    final json = {
+      'id': 1,
+      'name': 'Toko Roti Sinar',
+      'email': 'seller@refood.com',
+      'phone': '0812',
+      'role': 'seller',
+    };
     final u = UserModel.fromJson(json);
     expect(u.isSeller, isTrue);
     expect(u.toJson(), json);
@@ -35,5 +41,11 @@ void main() {
     final uri = Uri.parse(food.imageUrl!);
     expect(uri.path, '/storage/foods/roti.jpg');
     expect(uri.host, Uri.parse(ApiConstants.baseUrl).host);
+
+    final onLan = FoodModel.fromJson(
+      food.toJson(),
+      apiBaseUrl: 'http://192.168.1.10:8000/api',
+    );
+    expect(onLan.imageUrl, 'http://192.168.1.10:8000/storage/foods/roti.jpg');
   });
 }

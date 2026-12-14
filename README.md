@@ -1,5 +1,7 @@
 # UAS-Mobile-Praktikum-Refood
 
+<img src="refood/assets/images/refood-logo.png" alt="Logo ReFood" width="96">
+
 ReFood adalah aplikasi pemesanan makanan surplus untuk UAS Praktikum Mobile. Pembeli memesan lewat aplikasi, lalu mengambil makanan dan membayar langsung di toko.
 
 ## Fitur
@@ -53,6 +55,8 @@ flutter run -d emulator-5554
 Ganti `emulator-5554` dengan ID yang muncul di `flutter devices`. Aplikasi di emulator memakai alamat API `http://10.0.2.2:8000/api` dan mengakses database yang sama dengan aplikasi Windows.
 
 Lihat [panduan setup lengkap](SETUP.md) untuk penggunaan `composer.phar`, konfigurasi Android SDK, dan langkah saat emulator muncul sebagai `offline`.
+
+Untuk mencoba ReFood pada HP fisik, ikuti [cara membuat dan memasang APK demo](SETUP.md#pasang-apk-demo-di-hp-android).
 
 ## Akun demo
 
